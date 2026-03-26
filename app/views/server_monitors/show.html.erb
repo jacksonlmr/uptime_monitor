@@ -1,20 +1,43 @@
+<% results = @ping_results.to_a %>
 <%
-  ping_results_json = @ping_results.map { |r|
-    { t: r.created_at.to_i * 1000, ms: r.response_time_ms.round(2), up: r.status? }
-  }.to_json
+  chart_id      = "monitor-chart-#{@monitor.id}"
+  cutoff        = Time.at(@render_time_ms / 1000.0) - 4.hours
+  initial_data  = results
+    .select { |r| r.created_at >= cutoff }
+    .map    { |r| [r.created_at, r.response_time_ms.round(2)] }
+  all_data_json = results
+    .map { |r| [r.created_at.to_i * 1000, r.response_time_ms.round(2)] }
+    .to_json
 %>
 
 <%= turbo_frame_tag "history_#{@monitor.id}" do %>
-  <% if @ping_results.empty? %>
+  <% if results.empty? %>
     <p style="padding: 0.5rem; font-size: 0.85rem; color: #666;">No ping history yet.</p>
   <% else %>
     <div data-controller="response-time-chart"
-         data-response-time-chart-ping-results-value="<%= ping_results_json %>"
-         data-response-time-chart-end-time-value="<%= @render_time_ms %>">
+         data-response-time-chart-all-results-value="<%= all_data_json %>"
+         data-response-time-chart-end-time-value="<%= @render_time_ms %>"
+         data-response-time-chart-chart-id-value="<%= chart_id %>">
 
-      <%# Graph %>
+      <%# Graph — rendered by Chartkick with initial 4h window %>
       <div style="width: 95%; margin: 0.75rem auto;">
-        <canvas data-response-time-chart-target="canvas" style="max-height: 220px;"></canvas>
+        <%= line_chart initial_data,
+            id: chart_id,
+            xtitle: "Time",
+            ytitle: "Latency (ms)",
+            height: "220px",
+            legend: false,
+            library: {
+              scales: {
+                x: {
+                  time: {
+                    unit: "minute",
+                    displayFormats: { minute: "h:mmaaa" }
+                  },
+                  ticks: { maxTicksLimit: 8, maxRotation: 0 }
+                }
+              }
+            } %>
       </div>
 
       <%# Table + Slider row %>
@@ -31,7 +54,7 @@
               </tr>
             </thead>
             <tbody>
-              <% @ping_results.to_a.reverse.each do |result| %>
+              <% results.reverse.each do |result| %>
                 <tr>
                   <td style="border: 1px solid #ccc; padding: 5px 10px; white-space: nowrap;"><%= result.created_at.strftime("%Y-%m-%d %H:%M:%S UTC") %></td>
                   <td style="border: 1px solid #ccc; padding: 5px 10px;"><%= result.status? ? "Up" : "Down" %></td>

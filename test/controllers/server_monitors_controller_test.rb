@@ -97,7 +97,7 @@ class ServerMonitorsControllerTest < ActionDispatch::IntegrationTest
   test "show embeds chart data attributes in the response" do
     get monitor_url(server_monitors(:active_monitor))
     assert_response :success
-    assert_match "data-response-time-chart-ping-results-value", response.body
+    assert_match "data-response-time-chart-all-results-value", response.body
     assert_match "data-response-time-chart-end-time-value", response.body
   end
 
