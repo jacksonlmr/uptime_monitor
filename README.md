@@ -1,24 +1,28 @@
-# README
+# Uptime Monitor
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A web app for monitoring URLs. Add a URL and a background job periodically pings it, recording status, response time, and HTTP status codes.
 
-Things you may want to cover:
+## Requirements
 
-* Ruby version
+- Ruby 3.4.9
+- PostgreSQL
 
-* System dependencies
+## Setup
 
-* Configuration
+```bash
+bin/setup
+```
 
-* Database creation
+## Running
 
-* Database initialization
+```bash
+bin/rails server
+```
 
-* How to run the test suite
+Visit `http://localhost:3000`, create an account, and start adding monitors.
 
-* Services (job queues, cache servers, search engines, etc.)
+## Tests
 
-* Deployment instructions
-
-* ...
+```bash
+bin/rails test          # Unit and integration tests
+```
