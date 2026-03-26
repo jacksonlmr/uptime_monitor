@@ -1,0 +1,18 @@
+<div style="max-width: 400px; margin: 80px auto; text-align: center;">
+  <%= tag.div(flash[:alert], style: "color:red") if flash[:alert] %>
+  <%= tag.div(flash[:notice], style: "color:green") if flash[:notice] %>
+
+  <h1>Log in</h1>
+
+  <%= form_with url: session_path, html: { class: "auth-form" } do |form| %>
+    <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your email address", value: params[:email_address] %>
+    <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Enter your password", maxlength: 72 %>
+    <%= form.submit "Sign in" %>
+  <% end %>
+  <br>
+
+  <%= link_to "Forgot password?", new_password_path %>
+  <br><br>
+
+  <%= link_to "Don't have an account? Sign up", new_registration_path %>
+</div>

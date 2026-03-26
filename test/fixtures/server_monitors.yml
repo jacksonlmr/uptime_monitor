@@ -1,0 +1,11 @@
+active_monitor:
+  user: one
+  target_url: https://example.com
+  active: true
+  interval_minutes: 5
+
+stopped_monitor:
+  user: one
+  target_url: https://stopped.example.com
+  active: false
+  interval_minutes: 5

@@ -8,3 +8,174 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+.auth-form input[type="email"],
+.auth-form input[type="password"] {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 10px;
+  padding: 8px;
+}
+
+.auth-form input[type="submit"] {
+  display: block;
+  margin: 0 auto 10px;
+  padding: 8px 16px;
+}
+
+.account-btn {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 1px solid #ccc;
+  background: #fff;
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.account-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 0.5rem;
+  width: 60vw;
+  height: 60vh;
+  z-index: 99;
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+}
+
+.account-popup[hidden] {
+  display: none;
+}
+
+.popup-sidebar {
+  width: 180px;
+  background: #f5f5f5;
+  border-right: 1px solid #ccc;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 0;
+  flex-shrink: 0;
+}
+
+.popup-nav-item {
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.popup-nav-item.active {
+  background: #e0e0e0;
+  font-weight: bold;
+}
+
+.popup-content {
+  flex: 1;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.popup-content p {
+  margin: 0;
+  font-size: 0.9rem;
+  word-break: break-all;
+}
+
+.signout-btn {
+  align-self: flex-start;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+.hamburger-menu {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+}
+
+.hamburger-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0;
+}
+
+.hamburger-line {
+  display: block;
+  width: 1.1rem;
+  height: 2px;
+  background: #333;
+  border-radius: 1px;
+}
+
+.hamburger-dropdown {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  left: 0;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  min-width: 140px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  display: flex;
+  flex-direction: column;
+}
+
+.hamburger-dropdown[hidden] {
+  display: none;
+}
+
+.hamburger-item {
+  display: block;
+  padding: 0.6rem 1rem;
+  text-decoration: none;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+.hamburger-item:hover {
+  background: #f5f5f5;
+}
+
+.expand-btn {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  background: #fff;
+  color: #333;
+  font-size: 0.875rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.expand-btn:hover {
+  background: #f5f5f5;
+}

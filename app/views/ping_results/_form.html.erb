@@ -1,0 +1,11 @@
+<%= form_with(model: ping_result, url: ping_results_path) do |form| %>
+  <div style="margin-bottom: 0.5rem;">
+    <%= form.label :target_url, "URL to ping", style: "display: block; margin-bottom: 0.25rem;" %>
+    <%= form.text_field :target_url, placeholder: "https://example.com", size: 50 %>
+  </div>
+
+  <div style="display: flex; gap: 0.5rem; justify-content: center;">
+    <%= form.submit "Ping" %>
+    <%= form.submit "Monitor Status", formaction: monitors_path, name: nil %>
+  </div>
+<% end %>

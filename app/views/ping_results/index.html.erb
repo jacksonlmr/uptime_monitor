@@ -1,0 +1,40 @@
+<% content_for :title, "Uptime Monitor" %>
+
+<div style="text-align: center; margin-bottom: 2rem;">
+  <p style="color: green"><%= notice %></p>
+  <h1>Uptime Monitor</h1>
+  <%= render "form", ping_result: PingResult.new %>
+</div>
+
+<hr>
+
+<h2>Ping History</h2>
+
+<table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+  <thead>
+    <tr style="background-color: #f2f2f2;">
+      <th style="border: 1px solid #ccc; padding: 8px 12px; text-align: left;">Target URL</th>
+      <th style="border: 1px solid #ccc; padding: 8px 12px; text-align: left;">Timestamp</th>
+      <th style="border: 1px solid #ccc; padding: 8px 12px; text-align: left;">Status</th>
+      <th style="border: 1px solid #ccc; padding: 8px 12px; text-align: left;">Latency (ms)</th>
+      <th style="border: 1px solid #ccc; padding: 8px 12px; text-align: left;">HTTP Status / Error</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @ping_results.each do |result| %>
+      <tr>
+        <td style="border: 1px solid #ccc; padding: 8px 12px;"><%= result.target_url %></td>
+        <td style="border: 1px solid #ccc; padding: 8px 12px; white-space: nowrap;"><%= result.created_at.strftime("%Y-%m-%d %H:%M:%S UTC") %></td>
+        <td style="border: 1px solid #ccc; padding: 8px 12px;"><%= result.status? ? "Up" : "Down" %></td>
+        <td style="border: 1px solid #ccc; padding: 8px 12px;"><%= result.response_time_ms.round(1) %></td>
+        <td style="border: 1px solid #ccc; padding: 8px 12px;">
+          <% if result.error_message.present? %>
+            <%= result.error_message %>
+          <% else %>
+            <%= result.http_status_code %>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

@@ -1,0 +1,18 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+up:
+  target_url: https://example.com
+  status: true
+  response_time_ms: 123.4
+  http_status_code: 200
+  error_message:
+  user: one
+  server_monitor: active_monitor
+
+down:
+  target_url: https://broken.example.com
+  status: false
+  response_time_ms: 0.0
+  http_status_code: 500
+  error_message: Connection refused
+  user: one

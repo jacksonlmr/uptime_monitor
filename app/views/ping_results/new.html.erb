@@ -1,0 +1,11 @@
+<% content_for :title, "New ping result" %>
+
+<h1>New ping result</h1>
+
+<%= render "form", ping_result: @ping_result %>
+
+<br>
+
+<div>
+  <%= link_to "Back to ping results", ping_results_path %>
+</div>

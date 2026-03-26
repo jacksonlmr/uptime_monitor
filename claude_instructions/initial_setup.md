@@ -6,6 +6,8 @@
 
 Please implement the following four phases to create the core functionality. Do not write out the entire codebase at once; simply follow these architectural guidelines to generate the necessary files. Complete these steps one at a time. 
 
+Write unit tests for all of the code you plan to generate before generating the actual code. Make sure that all the unit tests pass by making changes to the codebase, not with changes to the test files themselves. 
+
 **Phase 1: Database & Scaffold Generation**
 * Use the Rails scaffold generator to create the core resource called `PingResult`.
 * The database table must include the following fields: 

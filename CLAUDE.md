@@ -5,6 +5,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Project Description
 Uptime Monitor is a web-application designed to allow users to input a URL, then a GET request will be executed to record basic information about the service such as the target URL, status (service running or not), response time, status code, and error messages (if recieved). 
 
+## TDD
+This project is following the procedures of Test Driven Development. This means the tests for any code that is going to be written should be written as failing tests before the actual code is written, with the exception of HTML code written for views. Any code that is written for the frontend does not need to have tests. 
+
 ## Commands
 
 ```bash
