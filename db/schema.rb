@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_25_233300) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_26_164431) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -31,7 +31,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_25_233300) do
   create_table "server_monitors", force: :cascade do |t|
     t.boolean "active", default: true, null: false
     t.datetime "created_at", null: false
-    t.integer "interval_minutes", default: 5, null: false
+    t.integer "interval_seconds", default: 300, null: false
     t.string "target_url", null: false
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false

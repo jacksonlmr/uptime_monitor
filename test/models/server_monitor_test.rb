@@ -4,7 +4,7 @@ class ServerMonitorTest < ActiveSupport::TestCase
   include ActiveJob::TestHelper
   def build_monitor(overrides = {})
     ServerMonitor.new(
-      { user: users(:one), target_url: "https://new.example.com", active: true, interval_minutes: 5 }.merge(overrides)
+      { user: users(:one), target_url: "https://new.example.com", active: true, interval_seconds: 300 }.merge(overrides)
     )
   end
 
@@ -32,18 +32,18 @@ class ServerMonitorTest < ActiveSupport::TestCase
 
   test "valid with same target_url for a different user" do
     other_user = User.create!(email_address: "other2@example.com", password: "password")
-    m = ServerMonitor.new(user: other_user, target_url: "https://example.com", interval_minutes: 5)
+    m = ServerMonitor.new(user: other_user, target_url: "https://example.com", interval_seconds: 300)
     assert m.valid?
   ensure
     other_user.destroy
   end
 
-  test "invalid with interval_minutes of 0" do
-    assert_not build_monitor(interval_minutes: 0).valid?
+  test "invalid with interval_seconds of 0" do
+    assert_not build_monitor(interval_seconds: 0).valid?
   end
 
-  test "invalid with interval_minutes of -1" do
-    assert_not build_monitor(interval_minutes: -1).valid?
+  test "invalid with interval_seconds of -1" do
+    assert_not build_monitor(interval_seconds: -1).valid?
   end
 
   test "active scope returns only active monitors" do

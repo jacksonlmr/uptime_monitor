@@ -3,7 +3,7 @@ Rails.application.routes.draw do
   resources :passwords, param: :token
   resource :registration, only: %i[ new create ]
 
-  resources :ping_results
+  resources :ping_results, except: %i[ new create ]
   resources :monitors, only: %i[ index create destroy show ], controller: "server_monitors"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

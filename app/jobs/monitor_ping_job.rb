@@ -9,6 +9,6 @@ class MonitorPingJob < ApplicationJob
     ServerPingService.call(monitor.target_url, user: monitor.user, monitor: monitor)
 
     monitor.reload
-    self.class.set(wait: monitor.interval_minutes.minutes).perform_later(monitor) if monitor.active?
+    self.class.set(wait: monitor.interval_seconds.seconds).perform_later(monitor) if monitor.active?
   end
 end

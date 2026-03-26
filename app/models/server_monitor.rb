@@ -4,7 +4,7 @@ class ServerMonitor < ApplicationRecord
 
   validates :target_url, presence: true
   validates :target_url, uniqueness: { scope: :user_id }
-  validates :interval_minutes, numericality: { only_integer: true, greater_than: 0 }
+  validates :interval_seconds, numericality: { only_integer: true, greater_than: 0 }
 
   scope :active, -> { where(active: true) }
 

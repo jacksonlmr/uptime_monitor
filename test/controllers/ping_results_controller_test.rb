@@ -29,19 +29,6 @@ class PingResultsControllerTest < ActionDispatch::IntegrationTest
     other_user.destroy
   end
 
-  test "should get new" do
-    get new_ping_result_url
-    assert_response :success
-  end
-
-  test "create action calls ServerPingService and redirects to index" do
-    # ServerPingService handles any errors internally and always creates a record
-    assert_difference "PingResult.count", 1 do
-      post ping_results_url, params: { ping_result: { target_url: "https://example.com" } }
-    end
-    assert_redirected_to ping_results_url
-  end
-
   test "should show ping_result" do
     get ping_result_url(@ping_result)
     assert_response :success

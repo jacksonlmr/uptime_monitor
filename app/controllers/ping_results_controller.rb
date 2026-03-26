@@ -10,19 +10,8 @@ class PingResultsController < ApplicationController
   def show
   end
 
-  # GET /ping_results/new
-  def new
-    @ping_result = Current.user.ping_results.new
-  end
-
   # GET /ping_results/1/edit
   def edit
-  end
-
-  # POST /ping_results or /ping_results.json
-  def create
-    ServerPingService.call(params.expect(ping_result: :target_url)[:target_url], user: Current.user)
-    redirect_to ping_results_url, notice: "Ping complete."
   end
 
   # PATCH/PUT /ping_results/1 or /ping_results/1.json

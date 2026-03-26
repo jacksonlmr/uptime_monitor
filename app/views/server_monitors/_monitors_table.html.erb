@@ -1,0 +1,32 @@
+<table style="width: 100%; border-collapse: collapse; margin-top: 1rem; margin-bottom: 2rem;">
+  <thead>
+    <tr style="background-color: #f2f2f2;">
+      <th style="border: 1px solid #ccc; padding: 8px 12px; text-align: left;">URL</th>
+      <th style="border: 1px solid #ccc; padding: 8px 12px; text-align: left;">Interval</th>
+      <th style="border: 1px solid #ccc; padding: 8px 12px; text-align: left;">Since</th>
+      <th style="border: 1px solid #ccc; padding: 8px 12px; text-align: left;">Actions</th>
+    </tr>
+  </thead>
+  <% monitors.each do |monitor| %>
+    <tbody data-controller="expand" data-expand-url-value="<%= monitor_path(monitor) %>">
+        <tr>
+          <td style="border: 1px solid #ccc; padding: 8px 12px;"><%= monitor.target_url %></td>
+          <td style="border: 1px solid #ccc; padding: 8px 12px;">
+            Every <%= monitor.interval_seconds %> sec
+          </td>
+          <td style="border: 1px solid #ccc; padding: 8px 12px; white-space: nowrap;">
+            <%= monitor.created_at.strftime("%Y-%m-%d %H:%M:%S UTC") %>
+          </td>
+          <td style="border: 1px solid #ccc; padding: 8px 12px; display: flex; gap: 0.5rem; align-items: center;">
+            <%= button_to "Stop", monitor_path(monitor), method: :delete if show_stop %>
+            <button data-expand-target="button" data-action="click->expand#toggle">Expand</button>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="4" style="padding: 0; border: none;">
+            <%= turbo_frame_tag "history_#{monitor.id}", data: { expand_target: "frame" } %>
+          </td>
+        </tr>
+    </tbody>
+  <% end %>
+</table>

@@ -4,8 +4,12 @@
     <%= form.text_field :target_url, placeholder: "https://example.com", size: 50 %>
   </div>
 
+  <div style="margin-bottom: 0.5rem;">
+    <%= form.label :interval_seconds, "Ping interval (seconds)", style: "display: block; margin-bottom: 0.25rem;" %>
+    <%= form.number_field :interval_seconds, placeholder: 300, min: 1, value: 300 %>
+  </div>
+
   <div style="display: flex; gap: 0.5rem; justify-content: center;">
-    <%= form.submit "Ping" %>
     <%= form.submit "Monitor Status", formaction: monitors_path, name: nil %>
   </div>
 <% end %>

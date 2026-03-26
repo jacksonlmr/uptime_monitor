@@ -2,7 +2,8 @@ class ServerMonitorsController < ApplicationController
   before_action :set_monitor, only: [:destroy, :show]
 
   def index
-    @monitors = Current.user.server_monitors.order(created_at: :desc)
+    @active_monitors = Current.user.server_monitors.where(active: true).order(created_at: :desc)
+    @inactive_monitors = Current.user.server_monitors.where(active: false).order(created_at: :desc)
   end
 
   def show
@@ -16,14 +17,16 @@ class ServerMonitorsController < ApplicationController
     url = normalize_url(params.dig(:ping_result, :target_url))
     @monitor = Current.user.server_monitors.find_or_initialize_by(target_url: url)
 
-    if @monitor.persisted? && @monitor.active?
-      redirect_to monitors_path, notice: "Already monitoring #{url}." and return
-    end
+    was_active = @monitor.persisted? && @monitor.active?
 
-    @monitor.assign_attributes(active: true)
+    attrs = { active: true }
+    attrs[:interval_seconds] = params.dig(:ping_result, :interval_seconds) if params.dig(:ping_result, :interval_seconds).present?
+    @monitor.assign_attributes(attrs)
+
     if @monitor.save
-      MonitorPingJob.perform_later(@monitor)
-      redirect_to monitors_path, notice: "Now monitoring #{url}."
+      MonitorPingJob.perform_later(@monitor) unless was_active
+      notice = was_active ? "Updated monitor for #{url}." : "Now monitoring #{url}."
+      redirect_to monitors_path, notice: notice
     else
       redirect_to ping_results_path, alert: @monitor.errors.full_messages.to_sentence
     end

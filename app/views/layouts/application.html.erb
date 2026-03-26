@@ -26,9 +26,7 @@
   <body>
     <div data-controller="popup" data-action="click@window->popup#close" class="hamburger-menu">
       <button data-action="popup#toggle" class="hamburger-btn" aria-label="Navigation menu">
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
+        <%= icon("menu") %>
       </button>
       <div data-popup-target="panel" hidden class="hamburger-dropdown">
         <%= link_to "Home", ping_results_path, class: "hamburger-item" %>
@@ -38,7 +36,9 @@
 
     <% if authenticated? %>
       <div data-controller="popup" data-action="click@window->popup#close">
-        <button data-action="popup#toggle" class="account-btn" aria-label="Account settings">&#9881;</button>
+        <button data-action="popup#toggle" class="account-btn" aria-label="Account settings">
+          <%= icon("settings") %>
+        </button>
         <div data-popup-target="panel" hidden class="account-popup">
           <nav class="popup-sidebar">
             <button class="popup-nav-item active">Account</button>

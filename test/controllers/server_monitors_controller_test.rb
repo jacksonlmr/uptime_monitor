@@ -20,6 +20,11 @@ class ServerMonitorsControllerTest < ActionDispatch::IntegrationTest
     assert_match server_monitors(:active_monitor).target_url, response.body
   end
 
+  test "index shows stopped monitor in response" do
+    get monitors_url
+    assert_match server_monitors(:stopped_monitor).target_url, response.body
+  end
+
   test "index does not show another user's monitors" do
     other_user = User.create!(email_address: "other3@example.com", password: "password")
     other_monitor = ServerMonitor.create!(user: other_user, target_url: "https://private-other.example.com")
@@ -43,8 +48,15 @@ class ServerMonitorsControllerTest < ActionDispatch::IntegrationTest
 
   test "create with already-active monitor does not create a duplicate" do
     assert_no_difference "ServerMonitor.count" do
-      post monitors_url, params: { ping_result: { target_url: server_monitors(:active_monitor).target_url } }
+      post monitors_url, params: { ping_result: { target_url: server_monitors(:active_monitor).target_url, interval_seconds: 300 } }
     end
+    assert_redirected_to monitors_url
+  end
+
+  test "create with already-active monitor updates the interval" do
+    monitor = server_monitors(:active_monitor)
+    post monitors_url, params: { ping_result: { target_url: monitor.target_url, interval_seconds: 60 } }
+    assert_equal 60, monitor.reload.interval_seconds
     assert_redirected_to monitors_url
   end
 
@@ -62,6 +74,11 @@ class ServerMonitorsControllerTest < ActionDispatch::IntegrationTest
   test "create prepends https when no scheme given" do
     post monitors_url, params: { ping_result: { target_url: "brand-new-bare.example.com" } }
     assert ServerMonitor.exists?(target_url: "https://brand-new-bare.example.com", user: @user)
+  end
+
+  test "create sets interval_seconds from params" do
+    post monitors_url, params: { ping_result: { target_url: "https://interval-test.example.com", interval_seconds: 45 } }
+    assert_equal 45, ServerMonitor.find_by(target_url: "https://interval-test.example.com", user: @user).interval_seconds
   end
 
   # --- show ---
