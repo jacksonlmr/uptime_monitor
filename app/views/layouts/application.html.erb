@@ -24,15 +24,17 @@
   </head>
 
   <body>
-    <div data-controller="popup" data-action="click@window->popup#close" class="hamburger-menu">
-      <button data-action="popup#toggle" class="hamburger-btn" aria-label="Navigation menu">
-        <%= icon("menu") %>
-      </button>
-      <div data-popup-target="panel" hidden class="hamburger-dropdown">
-        <%= link_to "Home", ping_results_path, class: "hamburger-item" %>
-        <%= link_to "Monitors", monitors_path, class: "hamburger-item" %>
+    <% if authenticated? %>
+      <div data-controller="popup" data-action="click@window->popup#close" class="hamburger-menu">
+        <button data-action="popup#toggle" class="hamburger-btn" aria-label="Navigation menu">
+          <%= icon("menu") %>
+        </button>
+        <div data-popup-target="panel" hidden class="hamburger-dropdown">
+          <%= link_to "Home", ping_results_path, class: "hamburger-item" %>
+          <%= link_to "Monitors", monitors_path, class: "hamburger-item" %>
+        </div>
       </div>
-    </div>
+    <% end %>
 
     <% if authenticated? %>
       <div data-controller="popup" data-action="click@window->popup#close">
