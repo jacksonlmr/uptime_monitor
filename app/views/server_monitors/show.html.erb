@@ -1,28 +1,16 @@
-<% results = @ping_results.to_a %>
-<%
-  chart_id      = "monitor-chart-#{@monitor.id}"
-  cutoff        = Time.at(@render_time_ms / 1000.0) - 4.hours
-  initial_data  = results
-    .select { |r| r.created_at >= cutoff }
-    .map    { |r| [r.created_at, r.response_time_ms.round(2)] }
-  all_data_json = results
-    .map { |r| [r.created_at.to_i * 1000, r.response_time_ms.round(2)] }
-    .to_json
-%>
-
 <%= turbo_frame_tag "history_#{@monitor.id}" do %>
-  <% if results.empty? %>
+  <% if @ping_results.empty? %>
     <p style="padding: 0.5rem; font-size: 0.85rem; color: #666;">No ping history yet.</p>
   <% else %>
     <div data-controller="response-time-chart"
-         data-response-time-chart-all-results-value="<%= all_data_json %>"
+         data-response-time-chart-all-results-value="<%= @all_data_json %>"
          data-response-time-chart-end-time-value="<%= @render_time_ms %>"
-         data-response-time-chart-chart-id-value="<%= chart_id %>">
+         data-response-time-chart-chart-id-value="<%= @chart_id %>">
 
       <%# Graph — rendered by Chartkick with initial 4h window %>
       <div style="width: 95%; margin: 0.75rem auto;">
-        <%= line_chart initial_data,
-            id: chart_id,
+        <%= line_chart @initial_data,
+            id: @chart_id,
             xtitle: "Time",
             ytitle: "Latency (ms)",
             height: "220px",
@@ -54,18 +42,12 @@
               </tr>
             </thead>
             <tbody>
-              <% results.reverse.each do |result| %>
+              <% @ping_results.to_a.reverse.each do |result| %>
                 <tr>
                   <td style="border: 1px solid #ccc; padding: 5px 10px; white-space: nowrap;"><%= result.created_at.strftime("%Y-%m-%d %H:%M:%S UTC") %></td>
-                  <td style="border: 1px solid #ccc; padding: 5px 10px;"><%= result.status? ? "Up" : "Down" %></td>
+                  <td style="border: 1px solid #ccc; padding: 5px 10px;"><%= ping_status_text(result) %></td>
                   <td style="border: 1px solid #ccc; padding: 5px 10px;"><%= result.response_time_ms.round(1) %></td>
-                  <td style="border: 1px solid #ccc; padding: 5px 10px;">
-                    <% if result.error_message.present? %>
-                      <%= result.error_message %>
-                    <% else %>
-                      <%= result.http_status_code %>
-                    <% end %>
-                  </td>
+                  <td style="border: 1px solid #ccc; padding: 5px 10px;"><%= ping_http_status_or_error(result) %></td>
                 </tr>
               <% end %>
             </tbody>

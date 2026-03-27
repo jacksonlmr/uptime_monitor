@@ -7,6 +7,7 @@ class ServerMonitor < ApplicationRecord
   validates :interval_seconds, numericality: { only_integer: true, greater_than: 0 }
 
   scope :active, -> { where(active: true) }
+  scope :inactive, -> { where(active: false) }
 
   def start!
     update!(active: true)

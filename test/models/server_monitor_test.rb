@@ -52,6 +52,12 @@ class ServerMonitorTest < ActiveSupport::TestCase
     assert_not_includes active, server_monitors(:stopped_monitor)
   end
 
+  test "inactive scope returns only inactive monitors" do
+    inactive = ServerMonitor.inactive
+    assert_includes inactive, server_monitors(:stopped_monitor)
+    assert_not_includes inactive, server_monitors(:active_monitor)
+  end
+
   test "stop! sets active to false" do
     m = server_monitors(:active_monitor)
     m.stop!

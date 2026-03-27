@@ -25,15 +25,9 @@
       <tr>
         <td style="border: 1px solid #ccc; padding: 8px 12px;"><%= result.target_url %></td>
         <td style="border: 1px solid #ccc; padding: 8px 12px; white-space: nowrap;"><%= result.created_at.strftime("%Y-%m-%d %H:%M:%S UTC") %></td>
-        <td style="border: 1px solid #ccc; padding: 8px 12px;"><%= result.status? ? "Up" : "Down" %></td>
+        <td style="border: 1px solid #ccc; padding: 8px 12px;"><%= ping_status_text(result) %></td>
         <td style="border: 1px solid #ccc; padding: 8px 12px;"><%= result.response_time_ms.round(1) %></td>
-        <td style="border: 1px solid #ccc; padding: 8px 12px;">
-          <% if result.error_message.present? %>
-            <%= result.error_message %>
-          <% else %>
-            <%= result.http_status_code %>
-          <% end %>
-        </td>
+        <td style="border: 1px solid #ccc; padding: 8px 12px;"><%= ping_http_status_or_error(result) %></td>
       </tr>
     <% end %>
   </tbody>

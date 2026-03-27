@@ -18,7 +18,7 @@ class ServerPingService
   end
 
   def initialize(url, http: Net::HTTP, user: nil, monitor: nil)
-    @url = normalize_url(url)
+    @url = UrlNormalizer.call(url)
     @http = http
     @user = user
     @monitor = monitor
@@ -60,12 +60,5 @@ class ServerPingService
       user: @user,
       server_monitor: @monitor
     )
-  end
-
-  private
-
-  def normalize_url(url)
-    return url if url.match?(/\Ahttps?:\/\//i)
-    "https://#{url}"
   end
 end
