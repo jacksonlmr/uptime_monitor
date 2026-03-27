@@ -11,6 +11,16 @@ Do not use `dangerouslyDisableSandbox: true` unless there is absolutely no other
 ## TDD
 This project follows Test Driven Development. Write failing tests before implementing any non-view code. Frontend HTML/view code is exempt.
 
+## Docker (local development)
+
+```bash
+docker compose up        # Build and start the app + postgres (db:prepare runs automatically)
+docker compose down      # Stop containers
+docker compose down -v   # Stop and delete volumes (wipes the database)
+```
+
+The `web` container mounts the repo at `/uptime_monitor`, so code changes reflect immediately without rebuilding. Postgres data persists in the `postgres` Docker volume between restarts.
+
 ## Commands
 
 ```bash
@@ -51,7 +61,7 @@ bin/rails db:seed:replant       # Reset and reseed (destructive)
 
 **Production databases** are split across four PostgreSQL databases: primary, cache, queue, and cable (see `config/database.yml`).
 
-**Deployment**: Kamal with Docker. The `Dockerfile` uses a multi-stage build targeting `linux/amd64`. Secrets come from `.kamal/secrets`. See `config/deploy.yml` for server/registry config.
+**Deployment**: Kamal with Docker. Secrets come from `.kamal/secrets`. See `config/deploy.yml` for server/registry config.
 
 **Frontend**: No Node/npm. JavaScript via ImportMap. Stimulus controllers in `app/javascript/controllers/`. Styles in `app/assets/stylesheets/`.
 
